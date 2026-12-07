@@ -1,0 +1,13 @@
+{
+  "input_file": "/app/data/penguins.csv",
+  "rows_read": 344,
+  "duplicates_removed": 0,
+  "rows_rejected": 2,
+  "rows_written": 342,
+  "summary_rows_written": 5,
+  "mongodb_documents_written": {
+    "penguins_clean": 342,
+    "mass_by_species_island": 5
+  },
+  "elapsed_seconds": 2.4687
+}

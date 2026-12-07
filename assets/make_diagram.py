@@ -6,8 +6,8 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
 out = sys.argv[1]
-fig, ax = plt.subplots(figsize=(17, 7.2), dpi=150)
-ax.set_xlim(0, 170); ax.set_ylim(0, 72); ax.axis("off")
+fig, ax = plt.subplots(figsize=(17, 9.6), dpi=150)
+ax.set_xlim(0, 170); ax.set_ylim(-24, 72); ax.axis("off")
 
 INK, MUTED = "#1f2933", "#52606d"
 HOST_FILL, BOX_FILL, CONT_FILL = "#eef2f7", "#ffffff", "#e8f4fd"
@@ -32,14 +32,14 @@ box(2, 18, 23, 38, "Host: data/", ["penguins.csv", "CSV, 344 rows, 8 columns", "
 # Container boundary
 ax.add_patch(FancyBboxPatch((34, 6), 98, 56, boxstyle="round,pad=0.4,rounding_size=2",
                             fc=CONT_FILL, ec="#2b6cb0", lw=1.8, ls=(0, (6, 4))))
-ax.text(83, 58.5, "Docker container: image penguins-etl (python:3.13-slim + pandas)", ha="center",
+ax.text(83, 58.5, "Docker container: image penguins-etl (python:3.13-slim + pandas + pymongo)", ha="center",
         fontsize=11.5, weight="bold", color="#2b6cb0")
 ax.text(83, 11, "run:   python -m penguins_etl.pipeline\ntests: pytest (docker run --entrypoint pytest)",
         ha="center", fontsize=8.6, color="#2b6cb0", family="monospace", va="center")
 
 box(38, 18, 20, 36, "Extract", ["extract.py", "", "read CSV with pandas", "NA -> missing value", "check 8 required", "columns are present"])
 box(70, 18, 26, 36, "Transform", ["transform.py", "", "1. fix data types", "2. remove duplicates", "3. reject rows with missing", "   or invalid body mass", "4. fill missing sex: unknown", "5. add body_mass_kg (g/1000)", "6. average mass by", "   species + island"])
-box(108, 18, 19, 36, "Load", ["load.py", "", "write CSVs", "(no index)", "", "pipeline.py", "writes run", "metrics JSON"])
+box(108, 18, 19, 36, "Load", ["load.py", "write CSVs", "", "load_db.py", "replace Mongo", "collections", "", "pipeline.py", "run metrics JSON"])
 
 # Host (right): output
 box(144, 18, 24, 38, "Host: output/", ["persists after the", "container exits", "", "mass_by_species_island.csv", "penguins_clean.csv", "run_metrics.json", "", "mounted read-write at", "/app/output"], fill=HOST_FILL)
@@ -52,7 +52,16 @@ arrow(127.6, 143.4, y, "CSV + JSON\n(bind mount)")
 
 ax.text(13.5, 14.5, "host machine", ha="center", fontsize=9, style="italic", color=MUTED)
 ax.text(156, 14.5, "host machine", ha="center", fontsize=9, style="italic", color=MUTED)
-ax.text(85, 1, "No external services: the pipeline runs entirely inside one container using local files.",
-        ha="center", fontsize=9, color=MUTED)
+# External service: MongoDB Atlas (optional, below the container)
+box(102, -22, 31, 17, "MongoDB Atlas (cloud)", ["database penguins_etl", "penguins_clean (342 docs)", "mass_by_species_island (5 docs)"],
+    fill="#f0faf3", edge="#2f855a", ls=(0, (4, 3)))
+ax.annotate("", xy=(117.5, -4.6), xytext=(117.5, 17.4),
+            arrowprops=dict(arrowstyle="-|>", color="#2f855a", lw=1.6, ls="--", mutation_scale=16))
+ax.text(116, -0.5, "JSON documents via pymongo\n(only if MONGODB_ATLAS_* set)", ha="right", va="center", fontsize=8.6,
+        color="#2f855a", bbox=dict(fc="white", ec="none", pad=1.2))
+ax.text(60, -10, "credentials: env vars\n-e MONGODB_ATLAS_URL/USER/PWD\nor --env-file .env", ha="center", va="center",
+        fontsize=8.6, color=MUTED, bbox=dict(fc="white", ec="#9aa5b1", boxstyle="round,pad=0.5"))
+ax.annotate("", xy=(60, 5.4), xytext=(60, -5),
+            arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=1.2, ls=":", mutation_scale=12))
 
 fig.savefig(out, bbox_inches="tight", facecolor="white")

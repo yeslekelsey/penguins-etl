@@ -1,26 +1,26 @@
-Name:      ghcr.io/yeslekelsey/penguins-etl:0.1.0
+Name:      ghcr.io/yeslekelsey/penguins-etl:0.2.0
 MediaType: application/vnd.oci.image.index.v1+json
-Digest:    sha256:fc413cfe1cf01ef5f4445c6c5edda5f7d1a36772f46635adb816206488a42e22
+Digest:    sha256:23d737f2d3aa396bc851b55a7ed33b4b11c93cad0267961868e4a7b4422d3a91
            
 Manifests: 
-  Name:        ghcr.io/yeslekelsey/penguins-etl:0.1.0@sha256:f0fc588f8a71a2bf06c4d4ae93880919301551c5a3de3c6c4b66a82b72a7d2a9
+  Name:        ghcr.io/yeslekelsey/penguins-etl:0.2.0@sha256:bb07ceabe821b39ed85f784a4a27a46d4e26e0c45b4112f3d110deaf529e4154
   MediaType:   application/vnd.oci.image.manifest.v1+json
   Platform:    linux/amd64
                
-  Name:        ghcr.io/yeslekelsey/penguins-etl:0.1.0@sha256:4074d3446385343b3cf478f818aa12e23815eeecf9d396c7d8cca57b12efd494
+  Name:        ghcr.io/yeslekelsey/penguins-etl:0.2.0@sha256:3c483425d685342f63b8430d4fe4b11b0fe5f8e9a8b81c4d40c4a48e51bba03c
   MediaType:   application/vnd.oci.image.manifest.v1+json
   Platform:    linux/arm64
                
-  Name:        ghcr.io/yeslekelsey/penguins-etl:0.1.0@sha256:4a03fa65e2e030cebd0b9f6c2c312e1e4b4b38bc2eb0ab3a0612429aec652dad
+  Name:        ghcr.io/yeslekelsey/penguins-etl:0.2.0@sha256:6318e7732ee0ead6ecb41514ed4bf0d580b5cd78b3af9ca5b74af392c19101d0
   MediaType:   application/vnd.oci.image.manifest.v1+json
   Platform:    unknown/unknown
   Annotations: 
-    vnd.docker.reference.digest: sha256:f0fc588f8a71a2bf06c4d4ae93880919301551c5a3de3c6c4b66a82b72a7d2a9
+    vnd.docker.reference.digest: sha256:bb07ceabe821b39ed85f784a4a27a46d4e26e0c45b4112f3d110deaf529e4154
     vnd.docker.reference.type:   attestation-manifest
                
-  Name:        ghcr.io/yeslekelsey/penguins-etl:0.1.0@sha256:f80484d79f9807a34cadefdef7ac28d19456563f52d7b5e67d75ac381fbebcf2
+  Name:        ghcr.io/yeslekelsey/penguins-etl:0.2.0@sha256:248ff1c875bd7653cf886f694377b80f47e2aad506de17a23d8e582288a6c7f8
   MediaType:   application/vnd.oci.image.manifest.v1+json
   Platform:    unknown/unknown
   Annotations: 
-    vnd.docker.reference.digest: sha256:4074d3446385343b3cf478f818aa12e23815eeecf9d396c7d8cca57b12efd494
     vnd.docker.reference.type:   attestation-manifest
+    vnd.docker.reference.digest: sha256:3c483425d685342f63b8430d4fe4b11b0fe5f8e9a8b81c4d40c4a48e51bba03c

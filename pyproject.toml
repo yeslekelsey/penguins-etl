@@ -1,0 +1,18 @@
+[project]
+name = "penguins-etl"
+version = "0.1.0"
+description = "Containerized ETL pipeline: Palmer Penguins CSV -> cleaned data + average body mass by species and island"
+authors = [{ name = "Kelsey McIntyre" }]
+requires-python = ">=3.13"
+dependencies = ["pandas>=2.2"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["uv_build>=0.12.15,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"

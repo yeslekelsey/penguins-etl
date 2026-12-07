@@ -61,6 +61,30 @@ docker run --rm --entrypoint pytest penguins-etl -v
 ```
 This prints PASSED or FAILED for each test and exits with a nonzero status if any test fails.
 
+**Run the published image without building** (GitHub Container Registry)
+
+The image is published as `ghcr.io/yeslekelsey/penguins-etl:0.1.0` for both
+`linux/amd64` (Intel/AMD) and `linux/arm64` (Apple chip). From the repository root,
+which provides the `data/` folder:
+```bash
+mkdir -p output
+docker run --rm --user "$(id -u):$(id -g)" \
+  -v "$PWD/data:/app/data:ro" \
+  -v "$PWD/output:/app/output" \
+  ghcr.io/yeslekelsey/penguins-etl:0.1.0
+```
+Run the tests from the published image:
+```bash
+docker run --rm --entrypoint pytest ghcr.io/yeslekelsey/penguins-etl:0.1.0 -v
+```
+The registry's record of the image (digest and platforms) is saved in
+[`docs/ghcr-image.txt`](docs/ghcr-image.txt). The image was built and pushed with:
+```bash
+docker buildx create --name multiarch --driver docker-container
+docker buildx build --builder multiarch --platform linux/amd64,linux/arm64 \
+  -t ghcr.io/yeslekelsey/penguins-etl:0.1.0 --push .
+```
+
 **Optional: run locally without Docker** (requires [uv](https://docs.astral.sh/uv/))
 ```bash
 uv sync
@@ -129,6 +153,7 @@ missing body mass, and a non-numeric body mass (`heavy`).
 ├── expected/                  expected output for the sample input
 ├── tests/                     test_pipeline.py and fixtures/
 ├── assets/                    architecture.png and make_diagram.py (draws it)
+├── docs/ghcr-image.txt        published image digest and platforms
 └── output/                    created at run time (not committed)
 ```
 

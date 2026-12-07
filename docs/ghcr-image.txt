@@ -1,0 +1,26 @@
+Name:      ghcr.io/yeslekelsey/penguins-etl:0.1.0
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:fc413cfe1cf01ef5f4445c6c5edda5f7d1a36772f46635adb816206488a42e22
+           
+Manifests: 
+  Name:        ghcr.io/yeslekelsey/penguins-etl:0.1.0@sha256:f0fc588f8a71a2bf06c4d4ae93880919301551c5a3de3c6c4b66a82b72a7d2a9
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/amd64
+               
+  Name:        ghcr.io/yeslekelsey/penguins-etl:0.1.0@sha256:4074d3446385343b3cf478f818aa12e23815eeecf9d396c7d8cca57b12efd494
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/arm64
+               
+  Name:        ghcr.io/yeslekelsey/penguins-etl:0.1.0@sha256:4a03fa65e2e030cebd0b9f6c2c312e1e4b4b38bc2eb0ab3a0612429aec652dad
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
+  Annotations: 
+    vnd.docker.reference.digest: sha256:f0fc588f8a71a2bf06c4d4ae93880919301551c5a3de3c6c4b66a82b72a7d2a9
+    vnd.docker.reference.type:   attestation-manifest
+               
+  Name:        ghcr.io/yeslekelsey/penguins-etl:0.1.0@sha256:f80484d79f9807a34cadefdef7ac28d19456563f52d7b5e67d75ac381fbebcf2
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
+  Annotations: 
+    vnd.docker.reference.digest: sha256:4074d3446385343b3cf478f818aa12e23815eeecf9d396c7d8cca57b12efd494
+    vnd.docker.reference.type:   attestation-manifest
